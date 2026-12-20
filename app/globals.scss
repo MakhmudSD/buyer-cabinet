@@ -1,11 +1,49 @@
-@use '../styles/tokens' as t;
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: t.$canvas; color: t.$ink; font-family: 'Arial', 'Helvetica Neue', sans-serif; font-size: 15px; line-height: 1.5; }
-button, select, input { font: inherit; }
-button, select, a { -webkit-tap-highlight-color: transparent; }
-button, select { cursor: pointer; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid t.$accent; outline-offset: 3px; }
-button:disabled { cursor: not-allowed; opacity: .55; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+@use "../styles/tokens" as t;
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  background: t.$canvas;
+  color: t.$ink;
+  font-family: "Arial", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+select {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid t.$accent;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

@@ -1,3 +1,11 @@
-@use 'tokens' as t;
-@mixin panel { background: t.$surface; border: 1px solid t.$line; border-radius: t.$radius; }
-@mixin mobile { @media (max-width: t.$mobile) { @content; } }
+@use "tokens" as t;
+@mixin panel {
+  background: t.$surface;
+  border: 1px solid t.$line;
+  border-radius: t.$radius;
+}
+@mixin mobile {
+  @media (max-width: t.$mobile) {
+    @content;
+  }
+}
