@@ -1,6 +1,7 @@
 import type { SVGProps } from "react";
+import type { ProcessingStatus } from "../lib/statuses";
 
-type Name =
+export type IconName =
   | "box"
   | "check"
   | "download"
@@ -12,8 +13,57 @@ type Name =
   | "chevron"
   | "info"
   | "truck"
-  | "card";
-const paths: Record<Name, React.ReactNode> = {
+  | "card"
+  | "clipboard"
+  | "search"
+  | "fileCheck"
+  | "wallet"
+  | "layers"
+  | "settings"
+  | "refresh"
+  | "close";
+const paths: Record<IconName, React.ReactNode> = {
+  clipboard: (
+    <>
+      <rect x="5" y="5" width="14" height="16" rx="2" />
+      <path d="M9 5V3h6v2M9 10h6m-6 4h6m-6 4h4" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
+    </>
+  ),
+  fileCheck: (
+    <>
+      <path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 6 2 2 4-4" />
+    </>
+  ),
+  wallet: (
+    <>
+      <path d="M4 6h15v5M4 6l12-3 3 3M4 6v14h16V11h-6v5h6M16 13.5h.01" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 6h5m4 0h7M4 12h12m4 0h0M4 18h3m4 0h9" />
+      <circle cx="11" cy="6" r="2" />
+      <circle cx="18" cy="12" r="2" />
+      <circle cx="9" cy="18" r="2" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" />
+    </>
+  ),
+  close: <path d="m6 6 12 12M18 6 6 18" />,
   box: (
     <>
       <path d="m3 7 9-4 9 4v10l-9 4-9-4V7Z" />
@@ -61,8 +111,8 @@ const paths: Record<Name, React.ReactNode> = {
   truck: (
     <>
       <path d="M3 5h12v12H3zM15 9h4l3 4v4h-7" />
-      <circle cx="7" cy="18" r="2" fill="white" />
-      <circle cx="18" cy="18" r="2" fill="white" />
+      <circle cx="7" cy="18" r="2" fill="none" />
+      <circle cx="18" cy="18" r="2" fill="none" />
     </>
   ),
   card: (
@@ -75,7 +125,7 @@ const paths: Record<Name, React.ReactNode> = {
 export function Icon({
   name,
   ...props
-}: SVGProps<SVGSVGElement> & { name: Name }) {
+}: SVGProps<SVGSVGElement> & { name: IconName }) {
   return (
     <svg
       width="20"
@@ -93,3 +143,13 @@ export function Icon({
     </svg>
   );
 }
+
+export const processingIcons: Record<ProcessingStatus, IconName> = {
+  received: "clipboard",
+  matching: "search",
+  offer_ready: "document",
+  confirmed: "fileCheck",
+  assembling: "box",
+  shipped: "truck",
+  cancelled: "close",
+};

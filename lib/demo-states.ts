@@ -16,23 +16,21 @@ export const scenarios = {
     payment: "not_invoiced",
     title: "Мы приняли вашу заявку",
     description:
-      "Следующий шаг — подбор товаров и проверка сроков у поставщиков.",
+      "Далее — подбор товаров. Действий с вашей стороны пока не требуется.",
   },
   matching: {
     label: "Подбор товаров · исходные данные",
     processing: "matching",
     payment: "awaiting_payment",
-    title: "Подбираем товары для вашего заказа",
-    description:
-      "9 позиций уже подобраны. Скачайте учебный счёт на них, пока мы уточняем предложение по последней позиции.",
+    title: "Подбираем товары",
+    description: "Счёт на 9 позиций доступен. Обязательных действий пока нет.",
   },
   offer_ready: {
     label: "Предложение готово",
     processing: "offer_ready",
     payment: "awaiting_payment",
     title: "Подтвердите предложение по 9 позициям",
-    description:
-      "Можно согласовать доступные позиции. Десятая позиция пока вне текущего предложения.",
+    description: "Требуется ваше подтверждение доступных товаров.",
     pendingDeferred: true,
   },
   confirmed: {
@@ -41,7 +39,7 @@ export const scenarios = {
     payment: "awaiting_payment",
     title: "Предложение согласовано",
     description:
-      "Следующий шаг — оплата счёта по 9 согласованным позициям. Действия с оплатой здесь учебные.",
+      "Следующий шаг — оплата счёта по согласованным позициям (демо).",
     pendingDeferred: true,
   },
   payment_checking: {
@@ -49,8 +47,7 @@ export const scenarios = {
     processing: "confirmed",
     payment: "payment_checking",
     title: "Проверяем оплату счёта",
-    description:
-      "Получили сообщение об оплате. После подтверждения приступим к комплектации.",
+    description: "После проверки начнём комплектацию. Действий не требуется.",
     pendingDeferred: true,
   },
   paid: {
@@ -58,8 +55,7 @@ export const scenarios = {
     processing: "assembling",
     payment: "paid",
     title: "Готовим 9 позиций к отгрузке",
-    description:
-      "Оплата подтверждена. Комплектуем согласованные товары и уточняем дату передачи.",
+    description: "Комплектуем согласованные товары. Действий не требуется.",
     pendingDeferred: true,
   },
   shipped: {
@@ -67,8 +63,7 @@ export const scenarios = {
     processing: "shipped",
     payment: "paid",
     title: "9 согласованных позиций отгружены",
-    description:
-      "Товары из текущего предложения переданы. Позиция №10 всё ещё вне этого предложения.",
+    description: "Согласованные товары переданы. Действий не требуется.",
     pendingDeferred: true,
   },
   cancelled: {

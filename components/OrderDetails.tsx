@@ -22,7 +22,6 @@ export function OrderDetails({
             <h2 id="payer-title">
               <Icon name="building" /> Реквизиты покупателя
             </h2>
-            <p>Плательщик по заявке</p>
           </div>
         </div>
         <dl>
@@ -59,7 +58,6 @@ export function OrderDetails({
             <h2 id="docs-title">
               <Icon name="document" /> Документы
             </h2>
-            <p>Счёт по вашей заявке</p>
           </div>
         </div>
         {view.hasInvoice ? (

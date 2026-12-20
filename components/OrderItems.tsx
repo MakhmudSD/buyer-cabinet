@@ -11,71 +11,79 @@ export function OrderItems({ view }: { view: DemoView }) {
       aria-labelledby="items-title"
     >
       <div className={styles.sectionHeading}>
-        <div>
-          <h2 id="items-title">
-            Товары в заявке{" "}
-            <span className={styles.itemCount}>{view.summary.total}</span>
-          </h2>
-          <p>Ваш запрос, подобранные товары и условия поставки</p>
-        </div>
+        <h2 id="items-title">
+          <Icon name="box" /> Товары в заявке{" "}
+          <span className={styles.itemCount}>{view.summary.total}</span>
+        </h2>
         <div className={styles.itemLegend}>
           <span>
-            <i className={styles.greenDot} />
-            Подобрано {view.summary.matched}
+            <Icon name="check" /> Подобрано {view.summary.matched}
           </span>
-          <span>
-            <i className={styles.amberDot} />
+          <span className={styles.pendingLegend}>
+            <Icon name="clock" />{" "}
             {view.state === "cancelled" ? "Без подбора" : "В подборе"}{" "}
             {view.summary.pending}
           </span>
         </div>
       </div>
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            <th scope="col">№</th>
-            <th scope="col">Запрошено / предложено</th>
-            <th scope="col">Кол-во</th>
-            <th scope="col">Цена за ед.</th>
-            <th scope="col">Сумма</th>
-            <th scope="col">Срок отгрузки</th>
+      <table role="table" className={styles.table}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">
+              №
+            </th>
+            <th scope="col" role="columnheader">
+              Ваш запрос
+            </th>
+            <th scope="col" role="columnheader">
+              Товар поставщика
+            </th>
+            <th scope="col" role="columnheader">
+              Кол-во
+            </th>
+            <th scope="col" role="columnheader">
+              Цена за ед.
+            </th>
+            <th scope="col" role="columnheader">
+              Сумма
+            </th>
+            <th scope="col" role="columnheader">
+              Срок отгрузки
+            </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {view.items.map((item) => {
             const pending = item.status === "pending";
             return (
               <tr
+                role="row"
                 key={item.id}
                 id={`position-${item.id}`}
                 className={pending ? styles.pendingRow : undefined}
               >
-                <td className={styles.itemNumber}>
+                <td role="cell" className={styles.itemNumber}>
                   {String(item.id).padStart(2, "0")}
                 </td>
-                <td className={styles.description}>
+                <td role="cell" className={styles.requestColumn}>
                   <span className={styles.mobileLabel}>Позиция {item.id}</span>
-                  <span className={styles.nameLabel}>Вы запросили</span>
+                  <span className={styles.mobileNameLabel}>Ваш запрос</span>
                   <span className={styles.clientName}>{item.clientName}</span>
+                </td>
+                <td role="cell" className={styles.supplierColumn}>
                   <div className={styles.itemMatch}>
                     <Icon name={pending ? "clock" : "check"} />
                     <div>
-                      <span className={styles.nameLabel}>
-                        {pending
-                          ? view.pendingDeferred
-                            ? "Вне предложения"
-                            : view.state === "cancelled"
-                              ? "Подбор прекращён"
-                              : "Ожидает подбора"
-                          : "Предлагаем"}
+                      <span className={styles.mobileNameLabel}>
+                        Товар поставщика
                       </span>
                       {pending ? (
                         <span className={styles.pendingName}>
                           {view.pendingDeferred
-                            ? "Позиция не включена в текущий счёт"
+                            ? "Не входит в предложение"
                             : view.state === "cancelled"
-                              ? "Заявка отменена"
-                              : "Ищем у поставщиков"}
+                              ? "Подбор прекращён"
+                              : "Ожидает подбора"}
                         </span>
                       ) : (
                         <>
@@ -88,15 +96,24 @@ export function OrderItems({ view }: { view: DemoView }) {
                     </div>
                   </div>
                 </td>
-                <td data-label="Количество" className={styles.quantity}>
+                <td
+                  role="cell"
+                  data-label="Количество"
+                  className={styles.quantity}
+                >
                   {item.quantity} {item.unit}
                 </td>
-                <td data-label="Цена за ед." className={styles.amount}>
+                <td
+                  role="cell"
+                  data-label="Цена за ед."
+                  className={styles.amount}
+                >
                   {item.unitPriceKopecks === null
                     ? "—"
                     : rubles(item.unitPriceKopecks)}
                 </td>
                 <td
+                  role="cell"
                   data-label="Сумма"
                   className={`${styles.amount} ${styles.lineTotal}`}
                 >
@@ -104,11 +121,14 @@ export function OrderItems({ view }: { view: DemoView }) {
                     ? "—"
                     : rubles(item.lineTotalKopecks)}
                 </td>
-                <td data-label="Отгрузка" className={styles.eta}>
-                  {item.shippingEta ??
-                    (view.state === "cancelled"
-                      ? "—"
-                      : "Уточним после подбора")}
+                <td role="cell" data-label="Отгрузка" className={styles.eta}>
+                  <Icon name={item.shippingEta ? "truck" : "clock"} />{" "}
+                  <span>
+                    {item.shippingEta ??
+                      (view.state === "cancelled"
+                        ? "—"
+                        : "Уточним после подбора")}
+                  </span>
                 </td>
               </tr>
             );

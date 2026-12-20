@@ -6,8 +6,21 @@ import {
   type ProcessingStatus,
   type PaymentStatus,
 } from "../lib/statuses";
-import { Icon } from "./Icon";
+import { Icon, processingIcons, type IconName } from "./Icon";
 import styles from "./cabinet.module.scss";
+
+const paymentIcons: Record<PaymentStatus, IconName> = {
+  not_invoiced: "document",
+  awaiting_payment: "card",
+  payment_checking: "clock",
+  paid: "check",
+};
+const paymentLabels: Record<PaymentStatus, string> = {
+  not_invoiced: "До выставления",
+  awaiting_payment: "К оплате",
+  payment_checking: "Проверка",
+  paid: "Оплачено",
+};
 
 export function Timeline({
   current,
@@ -25,10 +38,9 @@ export function Timeline({
       aria-labelledby="progress-title"
     >
       <div className={styles.sectionHeading}>
-        <div>
-          <h2 id="progress-title">Ход обработки</h2>
-          <p>От получения заявки до отгрузки</p>
-        </div>
+        <h2 id="progress-title">
+          <Icon name="layers" /> Ход обработки
+        </h2>
         <span className={styles.subtleBadge}>
           {step < 0
             ? "Отменена"
@@ -36,33 +48,38 @@ export function Timeline({
         </span>
       </div>
       {step === -1 ? (
-        <p className={styles.cancelled}>Заявка отменена.</p>
+        <p className={styles.cancelled}>
+          <Icon name="close" /> Заявка отменена.
+        </p>
       ) : (
         <ol className={styles.steps}>
-          {processingSteps.map((key, index) => (
-            <li
-              key={key}
-              className={
-                index < step
-                  ? styles.done
-                  : index === step
-                    ? styles.current
-                    : styles.upcoming
-              }
-              aria-current={index === step ? "step" : undefined}
-            >
-              <span className={styles.stepMarker}>
-                {index < step ? <Icon name="check" /> : index + 1}
-              </span>
-              <span className={styles.stepCopy}>
-                <strong>{processing[key].label}</strong>
-                <small>{processing[key].description}</small>
-                {index === step && (
-                  <span className={styles.currentText}>Сейчас</span>
-                )}
-              </span>
-            </li>
-          ))}
+          {processingSteps.map((key, index) => {
+            const done = index < step;
+            const active = index === step;
+            return (
+              <li
+                key={key}
+                className={
+                  done ? styles.done : active ? styles.current : styles.upcoming
+                }
+                aria-current={active ? "step" : undefined}
+                aria-label={`${processing[key].label} — ${done ? "завершён" : active ? "текущий этап" : "предстоит"}`}
+              >
+                <span className={styles.stepMarker}>
+                  <Icon name={processingIcons[key]} />
+                  {done && (
+                    <span className={styles.stepCheck}>
+                      <Icon name="check" />
+                    </span>
+                  )}
+                </span>
+                <span className={styles.stepCopy}>
+                  <strong>{processing[key].label}</strong>
+                  {active && <span className={styles.currentText}>Сейчас</span>}
+                </span>
+              </li>
+            );
+          })}
         </ol>
       )}
       <div className={styles.paymentTrack}>
@@ -76,9 +93,12 @@ export function Timeline({
               key={key}
               className={index <= payStep ? styles.payCompleted : ""}
               aria-current={index === payStep ? "step" : undefined}
+              aria-label={`${payment[key].label} — ${index < payStep ? "пройдено" : index === payStep ? "текущее состояние" : "предстоит"}`}
             >
-              <span>{index < payStep ? "✓" : index + 1}</span>
-              {payment[key].label}
+              <span>
+                <Icon name={index < payStep ? "check" : paymentIcons[key]} />
+              </span>
+              {paymentLabels[key]}
             </li>
           ))}
         </ol>

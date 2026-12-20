@@ -35,10 +35,14 @@ export function OrderCabinet({
           </Link>
           <nav aria-label="Разделы заявки" className={styles.nav}>
             <a href="#overview" className={styles.activeNav}>
-              Моя заявка
+              <Icon name="clipboard" /> Моя заявка
             </a>
-            <a href="#items">Товары</a>
-            <a href="#documents">Документы</a>
+            <a href="#items">
+              <Icon name="box" /> Товары
+            </a>
+            <a href="#documents">
+              <Icon name="document" /> Документы
+            </a>
           </nav>
           <span className={styles.demoBadge}>
             <span />
@@ -47,16 +51,13 @@ export function OrderCabinet({
         </div>
       </header>
       <main className={styles.main} id="main">
-        <div className={styles.breadcrumb}>
-          <span>Мои заявки</span>
-          <Icon name="chevron" width="14" height="14" />
-          <span>№{order.number}</span>
-        </div>
         <div className={styles.pageHeading} id="overview">
           <div>
-            <p className={styles.eyebrow}>ЗАЯВКА ПОКУПАТЕЛЯ</p>
             <h1>Заявка №{order.number}</h1>
-            <p>{order.payer.name}</p>
+            <p className={styles.payerHeading}>
+              <Icon name="building" />
+              {order.payer.name} <a href="#payer-title">Реквизиты</a>
+            </p>
           </div>
           <DemoSwitcher state={state} />
         </div>

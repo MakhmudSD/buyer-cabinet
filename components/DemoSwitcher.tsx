@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { scenarios, type DemoState } from "../lib/demo-states";
 import styles from "./cabinet.module.scss";
+import { Icon } from "./Icon";
 
 export function DemoSwitcher({ state }: { state: DemoState }) {
   const router = useRouter();
@@ -16,10 +17,12 @@ export function DemoSwitcher({ state }: { state: DemoState }) {
   return (
     <div className={styles.demoPanel}>
       <div className={styles.demoPanelHeading}>
-        <label htmlFor="demo-state">Демо-состояние</label>
+        <label htmlFor="demo-state">
+          <Icon name="settings" /> Демо-состояние
+        </label>
         {state !== "matching" && (
           <button type="button" onClick={() => selectState("matching")}>
-            Сбросить
+            <Icon name="refresh" /> Сбросить
           </button>
         )}
       </div>
@@ -34,9 +37,6 @@ export function DemoSwitcher({ state }: { state: DemoState }) {
           </option>
         ))}
       </select>
-      <span className={styles.demoHint}>
-        Выберите этап для просмотра сценария
-      </span>
     </div>
   );
 }
