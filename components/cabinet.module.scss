@@ -1128,3 +1128,64 @@
   background: #246e55;
   border-color: #81bd9e;
 }
+
+.notice a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pendingRow:target {
+  outline: 2px solid #b68335;
+  outline-offset: -2px;
+}
+@media (min-width: 721px) {
+  .topbarInner {
+    min-height: 68px;
+  }
+  .main {
+    padding-top: 24px;
+  }
+  .breadcrumb {
+    margin-bottom: 17px;
+  }
+  .pageHeading {
+    margin-bottom: 20px;
+  }
+  .hero {
+    gap: 17px;
+    padding-top: 23px;
+    padding-bottom: 24px;
+  }
+  .summary {
+    padding-top: 22px;
+    padding-bottom: 17px;
+  }
+  .timeline {
+    padding-top: 20px;
+    padding-bottom: 17px;
+  }
+  .steps {
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+  .paymentTrack {
+    padding-top: 12px;
+  }
+}
+@include m.mobile {
+  .topbarInner {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-top: 12px;
+  }
+  .nav {
+    display: flex;
+    order: 3;
+    gap: 21px;
+    width: 100%;
+    min-height: 39px;
+    a {
+      font-size: 12px;
+    }
+  }
+}

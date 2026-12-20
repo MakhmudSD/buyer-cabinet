@@ -37,6 +37,12 @@ npm run typecheck
 npm run build
 ```
 
+Интеграционная проверка опубликованной версии с PostgreSQL (создаёт две изолированные учебные сессии):
+
+```bash
+TEST_DEMO_URL=https://buyer-cabinet-iota.vercel.app npm run test:live
+```
+
 ## Стек
 
 - **Next.js App Router, React, TypeScript.** Серверный рендеринг заявки, клиентские компоненты только для интерактивности; типы данных и переходов общие для UI и API. React Compiler оптимизирует компоненты.

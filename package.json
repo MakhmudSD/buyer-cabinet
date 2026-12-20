@@ -12,7 +12,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env.local db/migrate.mjs",
     "db:seed": "node --env-file-if-exists=.env.local db/seed.mjs",
-    "build:vercel": "node db/deploy.mjs"
+    "build:vercel": "node db/deploy.mjs",
+    "test:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

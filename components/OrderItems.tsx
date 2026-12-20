@@ -25,7 +25,7 @@ export function OrderItems({ view }: { view: DemoView }) {
           </span>
           <span>
             <i className={styles.amberDot} />
-            {view.state === "cancelled" ? "Без подбора" : "Ожидают"}{" "}
+            {view.state === "cancelled" ? "Без подбора" : "В подборе"}{" "}
             {view.summary.pending}
           </span>
         </div>
@@ -47,6 +47,7 @@ export function OrderItems({ view }: { view: DemoView }) {
             return (
               <tr
                 key={item.id}
+                id={`position-${item.id}`}
                 className={pending ? styles.pendingRow : undefined}
               >
                 <td className={styles.itemNumber}>
